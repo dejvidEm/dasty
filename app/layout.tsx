@@ -54,32 +54,33 @@ export const metadata: Metadata = {
   // Title configuration with template support
   // Template allows child pages to set their own title with site name appended
   title: {
-    default: "Coffee & Joy - Zenbrew | Premium Coffee Shop Experience",
-    template: "%s | Coffee & Joy - Zenbrew", // %s will be replaced with page-specific title
+    default: "DASTY — Coffee & Friends | Kaviareň",
+    template: "%s | DASTY",
   },
   description:
-    "Experience the joy of exceptional coffee at Zenbrew. We craft every cup with passion and warmth, offering rich espresso blends, classic drip coffee, smooth cold brews, and flavorful latte varieties. Founded in 2000, we're committed to quality, sustainability, and creating memorable coffee experiences.",
+    "DASTY — Coffee & Friends. Kávu pripravujeme s vášňou: espressá, filter, cold brew aj latte — priestor stretávania a priateľstva.",
   keywords: [
-    "coffee shop",
-    "coffee",
-    "cafe",
+    "kaviareň",
+    "káva",
+    "café",
     "espresso",
     "latte",
     "cappuccino",
     "cold brew",
-    "coffee bar",
-    "zenbrew",
-    "premium coffee",
-    "artisan coffee",
-    "specialty coffee",
-    "coffee roaster",
-    "coffee experience",
-    "sustainable coffee",
-    "coffee menu",
-    "coffee house",
-    "coffee culture",
+    "kávový bar",
+    "DASTY",
+    "coffee and friends",
+    "prémiová káva",
+    "remeselná káva",
+    "špecialitná káva",
+    "pražiareň",
+    "zážitok z kávy",
+    "udržateľná káva",
+    "menu",
+    "kávovňa",
+    "kultúra kávy",
     "barista",
-    "coffee beans",
+    "kávové zrná",
   ],
   authors: [
     {
@@ -97,26 +98,26 @@ export const metadata: Metadata = {
   // These tags control how the site appears when shared on social platforms
   openGraph: {
     type: "website",
-    locale: "en_US", // Language and region
-    url: "https://coffeeshop-ui-1.vercel.app", // Production URL (see README Live Demo)
-    siteName: "Coffee & Joy - Zenbrew",
-    title: "Coffee & Joy - Zenbrew | Premium Coffee Shop Experience",
+    locale: "sk_SK",
+    url: "https://coffeeshop-ui-1.vercel.app",
+    siteName: "DASTY",
+    title: "DASTY — Coffee & Friends | Kaviareň",
     description:
-      "Experience the joy of exceptional coffee at Zenbrew. We craft every cup with passion and warmth, offering rich espresso blends, classic drip coffee, smooth cold brews, and flavorful latte varieties.",
+      "DASTY — Coffee & Friends. Káva s láskou: espressá, filter, cold brew a latte v útulnom priestore.",
     images: [
       {
-        url: "/assets/logo.svg", // Social sharing image (ideal: 1200x630px)
+        url: "/assets/logo.svg",
         width: 1200,
         height: 630,
-        alt: "Coffee & Joy - Zenbrew Logo",
+        alt: "DASTY — Coffee & Friends",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Coffee & Joy - Zenbrew | Premium Coffee Shop Experience",
+    title: "DASTY — Coffee & Friends | Kaviareň",
     description:
-      "Experience the joy of exceptional coffee at Zenbrew. We craft every cup with passion and warmth, offering rich espresso blends, classic drip coffee, smooth cold brews, and flavorful latte varieties.",
+      "DASTY — Coffee & Friends. Káva s láskou: espressá, filter, cold brew a latte v útulnom priestore.",
     images: ["/assets/logo.svg"],
     creator: "@arnobmahmud",
   },
@@ -144,8 +145,8 @@ export const metadata: Metadata = {
     // google: "your-google-verification-code",
     // yandex: "your-yandex-verification-code",
   },
-  category: "Food & Beverage",
-  applicationName: "Coffee & Joy - Zenbrew",
+  category: "Jedlo a nápoje",
+  applicationName: "DASTY",
   // Contact for site/author (SEO and discovery)
   other: {
     contact: "contact@arnobmahmud.com",
@@ -168,7 +169,7 @@ export default function RootLayout({
   children: React.ReactNode; // Page content from individual route files
 }>) {
   return (
-    <html lang="en">
+    <html lang="sk">
       {/* Font variables are applied to body so they're available throughout the app */}
       <body className={`${cormorant_upright.variable} ${open_sans.variable}`}>
         <Header />

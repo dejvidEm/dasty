@@ -76,15 +76,107 @@
 }
 
 /**
- * Swiper Navigation Arrow Styles
- * 
- * Custom styling for Swiper.js carousel navigation arrows.
- * Swiper automatically adds ::after pseudo-elements for arrow icons.
+ * Swiper Navigation Arrow Styles (referencie)
+ *
+ * Mobile: šípky pod recenziou, vedľa seba, každá v tenkom rámečku.
+ * Od md: klasicky po stranách, bez rámu.
  */
-.swiper-button-next::after,
-.swiper-button-prev::after {
-  @apply text-primary !text-[2rem];
-  /* text-primary: Dark color for arrows
-     !text-[2rem]: Important flag to override Swiper defaults
-     2rem: 32px arrow icon size */
+.testimonials-swiper .swiper-button-next,
+.testimonials-swiper .swiper-button-prev {
+  color: #c41e2a;
+}
+
+.testimonials-swiper .swiper-button-next::after,
+.testimonials-swiper .swiper-button-prev::after {
+  @apply !text-[2rem];
+  color: #c41e2a !important;
+}
+
+.testimonials-swiper .swiper-button-next:hover,
+.testimonials-swiper .swiper-button-prev:hover {
+  color: #9e1822;
+}
+
+.testimonials-swiper .swiper-button-next:hover::after,
+.testimonials-swiper .swiper-button-prev:hover::after {
+  color: #9e1822 !important;
+}
+
+@media (max-width: 767px) {
+  .testimonials-swiper {
+    padding-bottom: 3.75rem;
+    height: auto !important;
+    min-height: min(72vh, 480px);
+  }
+
+  .testimonials-swiper .swiper-slide {
+    height: auto;
+  }
+
+  .testimonials-swiper .swiper-button-prev,
+  .testimonials-swiper .swiper-button-next {
+    top: auto !important;
+    bottom: 0 !important;
+    margin-top: 0 !important;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-bottom: 0;
+    border: 1px solid rgba(196, 30, 42, 0.55);
+    border-radius: 2px;
+    background-color: rgba(255, 255, 255, 0.97);
+    box-sizing: border-box;
+  }
+
+  .testimonials-swiper .swiper-button-prev::after,
+  .testimonials-swiper .swiper-button-next::after {
+    font-size: 1.05rem !important;
+  }
+
+  .testimonials-swiper .swiper-button-prev {
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(calc(-100% - 6px)) !important;
+  }
+
+  .testimonials-swiper .swiper-button-next {
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(6px) !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .testimonials-swiper {
+    padding-bottom: 0;
+  }
+
+  .testimonials-swiper .swiper-button-prev,
+  .testimonials-swiper .swiper-button-next {
+    top: 50% !important;
+    bottom: auto !important;
+    width: auto;
+    height: auto;
+    margin-top: 0 !important;
+    border: none !important;
+    border-radius: 0;
+    background-color: transparent !important;
+    box-shadow: none;
+  }
+
+  .testimonials-swiper .swiper-button-prev {
+    left: 0 !important;
+    right: auto !important;
+    transform: translateY(-50%) !important;
+  }
+
+  .testimonials-swiper .swiper-button-next {
+    right: 0 !important;
+    left: auto !important;
+    transform: translateY(-50%) !important;
+  }
+
+  .testimonials-swiper .swiper-button-prev::after,
+  .testimonials-swiper .swiper-button-next::after {
+    font-size: 2rem !important;
+  }
 }

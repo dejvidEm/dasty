@@ -12,11 +12,9 @@
  * @type {import('next').NextConfig}
  */
 const nextConfig = {
-  // Configuration options can be added here as needed
-  // Examples:
-  // images: { domains: ['example.com'] },
-  // env: { CUSTOM_KEY: 'value' },
-  // experimental: { appDir: true },
+  images: {
+    qualities: [75, 100],
+  },
 };
 
 export default nextConfig;

@@ -14,11 +14,12 @@ import Link from "next/link";
 
 // Navigation links - as const makes it readonly for TypeScript
 const links = [
-  { href: "/", name: "Home" },
-  { href: "/", name: "Explore" },
-  { href: "/", name: "About" },
-  { href: "/", name: "Menu" },
-  { href: "/", name: "Contact" },
+  { href: "/#home", name: "Domov" },
+  { href: "/#explore", name: "Objavovať" },
+  { href: "/#about", name: "O nás" },
+  { href: "/#menu", name: "Menu" },
+  { href: "/#events", name: "Podujatia" },
+  { href: "/#contact", name: "Kontakt" },
 ] as const;
 
 /**
@@ -85,7 +86,7 @@ const getLetter = (name: (typeof links)[number]["name"]) => {
   return letters;
 };
 
-const NavList = () => {
+const NavList = ({ onNavigate }: { onNavigate?: () => void }) => {
   return (
     // Vertical list of navigation links
     <ul className="flex flex-col gap-8 font-primary text-4xl font-semibold text-accent items-center uppercase">
@@ -93,6 +94,7 @@ const NavList = () => {
         <Link
           href={link.href}
           key={index}
+          onClick={onNavigate}
           className="flex overflow-hidden hover:text-white transition-all"
           // overflow-hidden: Clips letters during animation (prevents overflow during y: "100%")
         >

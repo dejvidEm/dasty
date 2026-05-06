@@ -3,7 +3,7 @@
  * 
  * The site header/navigation bar that appears at the top of every page.
  * Features:
- * - Logo linking to home page
+ * - Logo na mobile opacity 0 (zachová rozostupy), viditeľné od md
  * - Hamburger menu button for mobile navigation
  * - Animated mobile menu with smooth transitions
  * - Uses Framer Motion for animation
@@ -30,17 +30,23 @@ const Header = () => {
           {/* Logo - Links to home page */}
           <Link
             href="/"
-            className="relative w-[100px] h-[40px] xl:w-[120px] xl:h-[40px] z-[60]"
+            className="relative z-[60] block h-[50px] w-[236px] max-md:pointer-events-none max-md:opacity-0 md:opacity-100 xl:h-[60px] xl:w-[282px]"
           >
-            {/* Next.js Image component with fill prop for responsive sizing */}
-            <Image src="/assets/logo.svg" fill alt="" className="object-contain" />
+            <Image
+              src="/assets/new_logo2.png"
+              fill
+              alt="DASTY"
+              className="object-contain"
+              priority
+              sizes="(max-width: 1279px) 236px, 282px"
+            />
           </Link>
 
           {/* Hamburger Menu Button - Animated 3-line to X transformation */}
           <button
             onClick={() => setNavActive(!navActive)} // Toggle menu state
             className="w-8 h-6 text-accent relative flex items-center justify-center z-[60] outline-none"
-            aria-label="Toggle navigation menu" // Accessibility
+            aria-label="Otvoriť alebo zatvoriť navigačné menu"
           >
             {/* Top line - rotates 45deg to form X when active */}
             <span
@@ -66,7 +72,9 @@ const Header = () => {
 
       {/* Navigation Menu - Conditionally rendered with AnimatePresence for exit animations */}
       {/* mode="wait" ensures exit animation completes before enter animation */}
-      <AnimatePresence mode="wait">{navActive && <Nav />}</AnimatePresence>
+      <AnimatePresence mode="wait">
+        {navActive && <Nav onNavigate={() => setNavActive(false)} />}
+      </AnimatePresence>
     </header>
   );
 };

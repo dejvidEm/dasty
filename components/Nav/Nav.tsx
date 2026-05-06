@@ -36,7 +36,7 @@ const heightAnimation = {
   },
 };
 
-const Nav = () => {
+const Nav = ({ onNavigate }: { onNavigate?: () => void }) => {
   return (
     // Framer Motion nav element with height animation
     // -top-full: Positions nav above viewport initially
@@ -50,7 +50,7 @@ const Nav = () => {
     >
       <div className="container mx-auto h-full flex items-center justify-center">
         {/* NavList component handles the menu items with letter animations */}
-        <NavList />
+        <NavList onNavigate={onNavigate} />
       </div>
     </motion.nav>
   );

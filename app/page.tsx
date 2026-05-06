@@ -7,15 +7,17 @@
  * - Dynamic imports for performance optimization
  * 
  * The page consists of multiple sections displayed in order:
- * Hero -> Explore -> About -> Menu -> Opening Hours -> Testimonials
+ * Hero -> (mobile: Hero + PromoBanner v jednom 100dvh bloku) -> Explore -> ...
  */
 
 "use client"; // Required for using React hooks (useEffect)
 import { useEffect } from "react";
 // components
 import About from "@/components/About";
+import Events from "@/components/Events/Events";
 import Explore from "@/components/Explore/Explore";
 import Hero from "@/components/Hero";
+import PromoBanner from "@/components/PromoBanner";
 import Menu from "@/components/Menu/Menu";
 import OpeningHours from "@/components/OpeningHours";
 import Testimonials from "@/components/Testimonials";
@@ -47,8 +49,11 @@ const Home = () => {
   return (
     // overflow-x-hidden prevents horizontal scrolling
     <div className="h-full overflow-x-hidden">
-      {/* Hero Section: Main landing area with video background */}
-      <Hero />
+      {/* Mobile: hero + novinka spolu = výška obrazovky; novinka končí presne dole */}
+      <div className="max-md:flex max-md:min-h-[100dvh] max-md:flex-col">
+        <Hero />
+        <PromoBanner />
+      </div>
       
       {/* Explore Section: Showcases different coffee types */}
       <Explore />
@@ -58,7 +63,10 @@ const Home = () => {
       
       {/* Menu Section: Coffee menu items display */}
       <Menu />
-      
+
+      {/* Events Section: upcoming café events */}
+      <Events />
+
       {/* Opening Hours Section: Business hours information */}
       <OpeningHours />
       

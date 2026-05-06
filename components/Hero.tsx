@@ -1,69 +1,64 @@
 /**
  * Hero Component
- * 
- * The hero/banner section at the top of the homepage.
- * Features:
- * - Full-screen video background with autoplay
- * - Dark overlay for text readability
- * - Main headline and tagline
- * - Call-to-action button
- * - Parallax scrolling effect using Locomotive Scroll data attributes
+ *
+ * Full-screen video hero with centered logo (new_logo.png).
  */
 
-"use client"; // Client component for video element
+"use client";
 
-import Badge from "./Badge";
-import Separator from "./Separator";
+import Image from "next/image";
 
 const Hero = () => {
   return (
-    // Full viewport height section (80vh on mobile, full screen on xl)
-    <section className="h-[80vh] xl:h-screen relative text-white">
-      {/* Dark Overlay - Provides contrast for white text over video */}
-      {/* bg-hero_overlay: Background image from tailwind config */}
-      {/* bg-primary/[0.93]: Dark overlay with 93% opacity */}
-      <div className="bg-hero_overlay absolute w-full h-full z-10 bg-primary/[0.93]" />
-      
-      {/* Background Video - Autoplays, loops, and is muted (required for autoplay) */}
+    <section
+      id="home"
+      className="relative text-white max-md:flex max-md:min-h-0 max-md:flex-1 max-md:flex-col md:h-[80vh] xl:h-screen"
+    >
+      {/* Tenší overlay — video je lepšie viditeľné, text ostáva na svetlom logu / bielom */}
+      <div className="bg-hero_overlay absolute z-10 h-full w-full bg-primary/[0.58]" />
+
       <video
         autoPlay
         loop
         muted
-        playsInline // Prevents fullscreen on mobile
+        playsInline
         className="absolute top-0 left-0 w-full h-full object-cover"
       >
         <source src="/assets/hero/video.mp4" type="video/mp4" />
-        Your browser does not support the video tag.
+        Váš prehliadač nepodporuje prehrávanie videa.
       </video>
-      {/* Content Container - z-30 places content above overlay and video */}
-      <div className="container mx-auto h-full flex flex-col xl:flex-row items-center z-30 relative">
-        {/* Main Text Content with Parallax Effect */}
+
+      <div className="container relative z-30 mx-auto flex h-full max-md:min-h-0 max-md:flex-1 flex-col items-center xl:flex-row">
         <div
-          data-scroll           // Locomotive Scroll attribute: enables scroll detection
-          data-scroll-speed="0.4" // Parallax speed: moves slower than scroll (0.4x speed)
-          className="flex-1 flex flex-col text-center justify-center items-center xl:pb-12 gap-10 h-full"
+          data-scroll
+          data-scroll-speed="0.4"
+          className="flex h-full min-h-0 max-md:flex-1 max-md:justify-center max-md:gap-8 max-md:pb-8 max-md:pt-4 flex-1 flex-col items-center justify-center gap-10 px-6 text-center xl:pb-12"
         >
-          {/* Badge and Main Heading */}
-          <div className="flex flex-col items-center">
-            {/* Badge only shows on xl screens (hidden on mobile) */}
-            <Badge containerStyles="hidden xl:flex xl:w-[180px] xl:h-[180px]" />
-            {/* Main Hero Heading - "Coffee" is accented */}
-            <h1 className="h1 text-white">
-              <span className="text-accent">Coffee</span> & Joy
-            </h1>
+          <div className="relative h-[min(24vh,13.5rem)] w-[min(88vw,28rem)] shrink-0 md:h-[min(34vh,21rem)] md:w-[min(90vw,46rem)] xl:h-[min(40vh,26rem)] xl:w-[min(90vw,54rem)]">
+            <Image
+              src="/assets/new_logo.png"
+              fill
+              alt="DASTY — Coffee & Friends"
+              className="object-contain drop-shadow-[0_8px_32px_rgba(0,0,0,0.35)]"
+              priority
+              sizes="(max-width: 768px) 88vw, (max-width: 1280px) 46rem, 54rem"
+            />
           </div>
-          
-          {/* Decorative Separator Line */}
-          <Separator />
-          
-          {/* Hero Description Text - Responsive max-width */}
-          <p className="lead font-light max-w-[300px] md:max-w-[430px] xl:max-w-[560px] mb-4">
-            Experience the joy of exceptional coffee in our cozy space, where every cup is
-            crafted with passion and warmth
+
+          <div
+            className="flex items-center gap-3 sm:gap-4 w-full max-w-[340px] md:max-w-[520px] xl:max-w-[680px]"
+            aria-hidden
+          >
+            <span className="flex-1 min-w-0 h-px bg-white/50" />
+            <span className="shrink-0 size-1.5 rounded-full bg-white" />
+            <span className="flex-1 min-w-0 h-px bg-white/50" />
+          </div>
+
+          <p className="lead font-light max-w-[340px] md:max-w-[520px] xl:max-w-[680px] mb-4">
+            Dobrá káva, poctivé pivo a chvíle s ľuďmi, na ktorých vám záleží.
           </p>
-          
-          {/* Call-to-Action Button */}
-          <button className="btn">Our menu</button>
+
+          <button className="btn">Naše menu</button>
         </div>
       </div>
     </section>

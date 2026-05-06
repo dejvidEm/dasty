@@ -27,56 +27,59 @@ import { IoMdQuote } from "react-icons/io";
 const testimonials = [
   {
     message:
-      "The coffee here is absolutely amazing! The baristas are skilled and the atmosphere is perfect for both work and relaxation.",
-    name: "Alice Johnson",
-    profession: "Graphic Designer",
+      "Káva tu je absolútne skvelá! Baristi vedia, čo robia, a atmosféra je ideálna na prácu aj na relax.",
+    name: "Alice Johnsonová",
+    profession: "grafická dizajnérka",
   },
   {
     message:
-      "I love coming to this cafe. The pastries are always fresh, and the staff is incredibly friendly. It's my go-to spot for meetings.",
+      "Do tejto kaviarne chodím rada. Pečivo je vždy čerstvé a personál je neuveriteľne príjemný. Na stretnutia chodím sem najradšej.",
     name: "Michael Lee",
-    profession: "Freelance Writer",
+    profession: "spisovateľ na voľnej nohe",
   },
   {
     message:
-      "A hidden gem! The ambiance is cozy, and the menu offers a great variety. The chai latte is a must-try!",
-    name: "Samantha Green",
-    profession: "Marketing Specialist",
+      "Skrytý klenot! Interiér je útulný a menu má veľkú rozmanitosť. Chai latte musíte skúsiť!",
+    name: "Samantha Greenová",
+    profession: "marketingová špecialistka",
   },
 ];
 
 const Testimonials = () => {
   return (
-    <section className="h-[60vh] xl:h-[70vh]">
-      <div className="container mx-auto h-full flex items-center">
+    <section className="min-h-[60vh] py-8 xl:min-h-[70vh] xl:py-0">
+      <div className="container mx-auto flex h-full min-h-0 max-w-5xl items-center px-4">
         {/* Swiper Carousel Component */}
         {/* navigation={true}: Shows prev/next arrow buttons */}
         {/* modules={[Navigation]}: Enables navigation functionality */}
         <Swiper
+          autoHeight
+          breakpoints={{
+            768: {
+              autoHeight: false,
+            },
+          }}
           navigation={true}
           modules={[Navigation, Autoplay]}
           autoplay={{ delay: 5000, disableOnInteraction: false }}
-          className="h-[400px]"
+          className="testimonials-swiper w-full md:h-[400px]"
         >
           {testimonials.map((person, index) => (
             // Each testimonial is a slide
             <SwiperSlide key={index} className="w-full h-full">
-              <div className="flex justify-center h-full xl:pt-14">
-                {/* Testimonial Card Content */}
-                <div className="max-w-[60%] text-primary">
+              <div className="flex h-full items-center justify-center py-6 xl:py-8">
+                <div className="w-full max-w-3xl px-6 py-10 sm:px-10 sm:py-12 xl:px-12">
                   {/* Quote Icon - Large, centered */}
-                  <IoMdQuote className="text-6xl text-primary mb-12 mx-auto" />
-                  
+                  <IoMdQuote className="mx-auto mb-8 text-5xl text-accent sm:text-6xl sm:mb-10" aria-hidden />
+
                   {/* Testimonial Message */}
-                  <p className="text-2xl font-secondary text-center mb-8">
+                  <p className="mb-8 text-center font-secondary text-lg text-primary sm:text-xl md:text-2xl">
                     {person.message}
                   </p>
-                  
+
                   {/* Customer Information */}
                   <div className="text-center">
-                    {/* Customer Name - Bold */}
-                    <p className="text-xl font-bold mb-1">{person.name}</p>
-                    {/* Customer Profession - Secondary color */}
+                    <p className="mb-1 text-lg font-bold sm:text-xl">{person.name}</p>
                     <p className="text-secondary">{person.profession}</p>
                   </div>
                 </div>
